@@ -356,6 +356,13 @@ namespace QZyRoute
                         Say("Данные покупки сохранены.");
                     });
                     return;
+                case "feedback":
+                    try
+                    {
+                        using (var browser = Process.Start(new ProcessStartInfo("https://t.me/qzyssh") { UseShellExecute = true })) { }
+                    }
+                    catch (System.ComponentModel.Win32Exception) { Say("Откройте Telegram и найдите @qzyssh.", true); }
+                    return;
                 case "openProduct":
                     target = "accounts";
                     try

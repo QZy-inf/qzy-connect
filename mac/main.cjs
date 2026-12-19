@@ -87,6 +87,7 @@ async function check(accounts,signal) {
 
 async function action(message, signal) {
   const {action:key} = message;
+  if (key === "feedback") return shell.openExternal("https://t.me/qzyssh");
   const value = typeof message.value === "string" ? message.value.trim() : "";
   const account = data.accounts.find(entry=>entry.id===message.id);
   if (["rename","productLink","openProduct","reauth","switch","check"].includes(key) && !account) return;

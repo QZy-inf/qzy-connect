@@ -89,3 +89,8 @@
     #qzy-connect .q-menu-trigger { width:44px; }
   }
 
+  #qzy-connect .q-footer { align-items:center; }
+  #qzy-connect .q-feedback { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; border:0; padding:2px 0; background:transparent; color:var(--muted); font:inherit; cursor:pointer; }
+  #qzy-connect .q-feedback svg, #qzy-connect .q-feedback:hover, #qzy-connect .q-feedback:focus-visible { color:var(--accent); }
+  #qzy-connect .q-feedback:disabled { opacity:.6; cursor:default; }
+  @media(max-width:520px) { #qzy-connect .q-feedback span { display:none; } }
