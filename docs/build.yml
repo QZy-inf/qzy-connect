@@ -1,0 +1,40 @@
+name: Build release candidates
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: ./scripts/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QZy-Connect-windows-x64
+          path: dist/QZy-Connect-windows-x64.zip
+  macos:
+    runs-on: macos-15
+    strategy:
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - shell: pwsh
+        run: ./scripts/fetch-xray.ps1 -Platform macos-${{ matrix.arch }}
+      - run: npm run package:mac -- --arch=${{ matrix.arch }}
+      - run: ditto -c -k --sequesterRsrc --keepParent "dist/QZy Connect-darwin-${{ matrix.arch }}/QZy Connect.app" "dist/QZy-Connect-macos-${{ matrix.arch }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QZy-Connect-macos-${{ matrix.arch }}
+          path: dist/QZy-Connect-macos-${{ matrix.arch }}.zip

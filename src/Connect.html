@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+  <title>QZy Connect</title>
+  <style>/* QZy styles */</style>
+</head>
+<body>
+<div id="qzy-connect" aria-label="QZy Connect">
+  <div class="q-window">
+    <header class="q-titlebar">
+      <span class="q-logo" aria-hidden="true"><span data-icon="route"></span></span><strong>QZy Connect</strong>
+    </header>
+    <div class="q-shell">
+      <nav class="q-navigation" aria-label="Разделы QZy Connect">
+        <button type="button" class="q-nav" data-tab="accounts" aria-pressed="true"><span data-icon="users"></span>Аккаунты</button>
+        <button type="button" class="q-nav" data-tab="route" aria-pressed="false"><span data-icon="network"></span>Подключение</button>
+        <div class="q-side-status"><span class="q-dot" data-dot></span><div><strong data-route-label>Прокси выключен</strong><small data-route-name></small></div></div>
+      </nav>
+      <main class="q-main">
+        <section data-panel="accounts" aria-label="Аккаунты">
+          <div class="q-section-head">
+            <div><h2>Аккаунты Codex</h2><p data-count></p></div>
+            <button type="button" class="q-button q-primary" data-action="add"><span data-icon="plus"></span>Добавить аккаунт</button>
+          </div>
+          <div class="q-list-head">
+            <span>Остаток лимитов</span>
+            <button type="button" class="q-button" data-action="refresh"><span data-icon="refresh"></span>Проверить все</button>
+          </div>
+          <div class="q-table" role="table" aria-label="Остатки лимитов аккаунтов">
+            <div class="q-row q-labels" role="row">
+              <span role="columnheader">Аккаунт</span><span role="columnheader">5 часов</span><span role="columnheader">Неделя</span><span role="columnheader">Проверка</span><span role="columnheader" aria-label="Действия"></span>
+            </div>
+            <div data-rows role="rowgroup"></div>
+          </div>
+          <div class="q-inline-status" data-status role="status"></div>
+        </section>
+        <section data-panel="route" aria-label="Подключение" hidden>
+          <div class="q-section-head"><div><h2>Подключение</h2><p>Маршрут для ChatGPT и Codex</p></div></div>
+          <div class="q-form-grid">
+            <label>Сервер<select data-server></select></label>
+            <label>Интерфейс<select data-adapter></select></label>
+          </div>
+          <div class="q-connection-actions">
+            <button type="button" class="q-button q-primary" data-action="connect">Подключить</button>
+            <button type="button" class="q-button" data-action="restart">Перезапустить ChatGPT</button>
+            <button type="button" class="q-button" data-action="fullRestart">Перезапустить QZy и ChatGPT</button>
+          </div>
+          <div class="q-connection-actions q-secondary-actions">
+            <button type="button" class="q-button" data-action="subscription">Добавить профили</button>
+            <button type="button" class="q-button" data-action="importFile">Импорт из файла</button>
+            <label class="q-startup"><input type="checkbox" data-startup> Запускать при входе в Windows</label>
+          </div>
+          <div class="q-inline-status" data-route-status role="status"></div>
+        </section>
+      </main>
+    </div>
+    <footer class="q-footer"><span>Официальное приложение ChatGPT</span><span data-desktop>Запуск через QZy</span></footer>
+    <dialog class="q-dialog" aria-labelledby="qzy-dialog-title">
+      <h3 id="qzy-dialog-title"></h3>
+      <p data-dialog-body></p>
+      <label data-field hidden><span data-field-label>Название аккаунта</span><input maxlength="100" data-name autocomplete="off"></label>
+      <label data-price-field hidden>Стоимость покупки, ₽<input data-price inputmode="decimal" maxlength="16" autocomplete="off" placeholder="Например, 250,50"></label>
+      <div class="q-dialog-buttons">
+        <button type="button" class="q-button" data-dialog-value="cancel">Отмена</button>
+        <button type="button" class="q-button" data-dialog-value="saveCurrent">Сохранить текущий</button>
+        <button type="button" class="q-button q-primary" data-dialog-value="confirm"></button>
+      </div>
+    </dialog>
+  </div>
+</div>
+<script>/* QZy app */</script>
+</body>
+</html>

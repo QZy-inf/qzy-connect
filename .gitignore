@@ -1,0 +1,10 @@
+/core/
+/dist/
+/node_modules/
+/.cache/
+*.dat
+auth.json
+*.qzy-account
+.env
+.env.*
+*.log

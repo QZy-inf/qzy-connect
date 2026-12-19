@@ -1,0 +1,20 @@
+{
+  "name": "qzy-connect",
+  "productName": "QZy Connect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows and macOS route and account manager for Codex",
+  "main": "mac/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/routes.test.cjs",
+    "package:mac": "electron-packager . \"QZy Connect\" --platform=darwin --out=dist --overwrite --app-bundle-id=app.qzy.connect --extra-resource=core --ignore=^/core --ignore=^/tests --ignore=^/scripts --ignore=^/\\.cache"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "QZy (QZy-inf)",
+  "repository": "https://github.com/QZy-inf/qzy-connect.git"
+}
