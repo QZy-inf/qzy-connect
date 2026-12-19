@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
-  <img src="docs/hero-light.svg" width="100%" alt="QZy Connect — аккаунты, лимиты и прокси для Codex">
-</picture>
+<img src="docs/hero.png" width="100%" alt="QZy Connect — аккаунты и лимиты Codex за 5 часов и неделю">
 
 [**↓ Скачать для Windows x64**](https://github.com/QZy-inf/qzy-connect/releases/download/v0.1.0/QZy-Connect-0.1.0-windows-x64.zip)　 · 　[Версии](https://github.com/QZy-inf/qzy-connect/releases)　 · 　[macOS](#macos-и-сборка-из-исходников)　 · 　[Лицензия](LICENSE)　 · 　[Обратная связь](https://github.com/QZy-inf/qzy-connect/issues/new)
 

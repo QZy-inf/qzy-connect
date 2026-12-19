@@ -34,7 +34,7 @@ foreach ($name in @('xray.exe','LICENSE','LICENSE.txt','geoip.dat','geosite.dat'
 }
 Copy-Item -LiteralPath (Join-Path $root 'README.md'),(Join-Path $root 'LICENSE'),(Join-Path $root 'SECURITY.md') -Destination $target -Force
 $docs = (New-Item -ItemType Directory -Force -Path (Join-Path $target 'docs')).FullName
-Copy-Item -LiteralPath (Join-Path $root 'docs/accounts.png'),(Join-Path $root 'docs/build.yml'),(Join-Path $root 'docs/hero-dark.svg'),(Join-Path $root 'docs/hero-light.svg') -Destination $docs -Force
+Copy-Item -LiteralPath (Join-Path $root 'docs/accounts.png'),(Join-Path $root 'docs/build.yml'),(Join-Path $root 'docs/hero.png') -Destination $docs -Force
 $checks = Join-Path $cache 'RouteChecks.exe'
 $testCore = (New-Item -ItemType Directory -Force -Path (Join-Path $cache 'core')).FullName
 Copy-Item -LiteralPath (Join-Path $root 'core/xray.exe') -Destination $testCore -Force
