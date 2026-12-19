@@ -1,20 +1,23 @@
 <div align="center">
 
-# QZy Connect
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.svg">
+  <img src="docs/hero-light.svg" width="100%" alt="QZy Connect — аккаунты, лимиты и прокси для Codex">
+</picture>
 
-**Аккаунты Codex, остаток лимитов и локальный прокси в одном окне**
+[**↓ Скачать для Windows x64**](https://github.com/QZy-inf/qzy-connect/releases/download/v0.1.0/QZy-Connect-0.1.0-windows-x64.zip)　 · 　[Версии](https://github.com/QZy-inf/qzy-connect/releases)　 · 　[macOS](#macos-и-сборка-из-исходников)　 · 　[Лицензия](LICENSE)　 · 　[Обратная связь](https://github.com/QZy-inf/qzy-connect/issues/new)
 
-![Windows x64](https://img.shields.io/badge/Windows-x64-2459c3?style=flat-square)
-![macOS experimental](https://img.shields.io/badge/macOS-экспериментально-946117?style=flat-square)
-![License](https://img.shields.io/badge/license-noncommercial-137450?style=flat-square)
+<sub>Windows 10 / 11 · Тестовая сборка 0.1.0　 / 　macOS · Только исходники</sub>
 
-[**Скачать для Windows**](https://github.com/QZy-inf/qzy-connect/releases/download/v0.1.0/QZy-Connect-0.1.0-windows-x64.zip) · [Все версии](https://github.com/QZy-inf/qzy-connect/releases) · [Сообщить об ошибке](https://github.com/QZy-inf/qzy-connect/issues/new)
+</div>
+
+## Аккаунты Codex
+
+Проверяйте остаток лимитов по всем профилям и выбирайте, с каким аккаунтом продолжить работу. Панель запускает клиент через ваш прокси. Автоматического переключения нет.
 
 ![Панель QZy Connect с демонстрационными аккаунтами и остатками лимитов](docs/accounts.png)
 
-<sub>На снимке показаны вымышленные профили и значения лимитов.</sub>
-
-</div>
+<sub>Демонстрационные данные. Проценты показывают остаток, время под шкалой — ближайший сброс.</sub>
 
 ## Первый запуск на Windows
 
@@ -84,7 +87,7 @@ npm run package:mac -- --arch=arm64
 
 ## Конфиденциальность
 
-Панель хранит сохранённые профили локально с помощью Windows DPAPI или Electron safeStorage на macOS. Используйте доверенные серверы и аккаунты, которыми вправе управлять. При создании issue удалите из снимков и сообщений почту, ссылки на подписки и данные входа. Никогда не прикладывайте `auth.json`.
+Панель хранит сохранённые профили локально с помощью Windows DPAPI или Electron safeStorage на macOS. Используйте доверенные серверы и аккаунты, которыми вправе управлять. При создании issue удалите из снимков и сообщений почту, ссылки на подписки и данные входа. Никогда не прикладывайте `auth.json`. [Какие файлы остаются на устройстве](SECURITY.md).
 
 ## Лицензия
 

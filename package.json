@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/routes.test.cjs",
-    "package:mac": "electron-packager . \"QZy Connect\" --platform=darwin --out=dist --overwrite --app-bundle-id=app.qzy.connect --extra-resource=core --ignore=^/core --ignore=^/tests --ignore=^/scripts --ignore=^/\\.cache"
+    "package:mac": "node scripts/build-mac.mjs"
   },
   "devDependencies": {
     "@electron/packager": "20.3.1",

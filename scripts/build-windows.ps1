@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $src = Join-Path $root 'src'
-$target = (New-Item -ItemType Directory -Force -Path (Join-Path $root 'dist/windows-x64')).FullName
+$target = (New-Item -ItemType Directory -Force -Path (Join-Path $root ('.cache/build-' + [Guid]::NewGuid().ToString('N')))).FullName
 $cache = (New-Item -ItemType Directory -Force -Path (Join-Path $root '.cache/webview2')).FullName
 $version = '1.0.3912.50'
 $nuget = Join-Path $cache 'webview2.zip'
@@ -27,10 +27,14 @@ $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 & $compiler @options ("/out:" + (Join-Path $target 'QZy-Connect.exe')) @sources
 if ($LASTEXITCODE -ne 0) { throw 'QZy Connect build failed' }
 & (Join-Path $PSScriptRoot 'fetch-xray.ps1') -Platform windows-x64
-Copy-Item -LiteralPath (Join-Path $root 'core') -Destination $target -Recurse -Force
-Copy-Item -LiteralPath (Join-Path $root 'README.md'),(Join-Path $root 'LICENSE') -Destination $target -Force
+$coreDir = New-Item -ItemType Directory -Path (Join-Path $target 'core')
+foreach ($name in @('xray.exe','LICENSE','LICENSE.txt','geoip.dat','geosite.dat')) {
+    $file = Join-Path $root "core/$name"
+    if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file -Destination $coreDir.FullName }
+}
+Copy-Item -LiteralPath (Join-Path $root 'README.md'),(Join-Path $root 'LICENSE'),(Join-Path $root 'SECURITY.md') -Destination $target -Force
 $docs = (New-Item -ItemType Directory -Force -Path (Join-Path $target 'docs')).FullName
-Copy-Item -LiteralPath (Join-Path $root 'docs/accounts.png'),(Join-Path $root 'docs/build.yml') -Destination $docs -Force
+Copy-Item -LiteralPath (Join-Path $root 'docs/accounts.png'),(Join-Path $root 'docs/build.yml'),(Join-Path $root 'docs/hero-dark.svg'),(Join-Path $root 'docs/hero-light.svg') -Destination $docs -Force
 $checks = Join-Path $cache 'RouteChecks.exe'
 $testCore = (New-Item -ItemType Directory -Force -Path (Join-Path $cache 'core')).FullName
 Copy-Item -LiteralPath (Join-Path $root 'core/xray.exe') -Destination $testCore -Force
@@ -39,4 +43,5 @@ $testInputs = @((Join-Path $src 'Profiles.cs'),(Join-Path $src 'Tunnel.cs'),(Joi
 if ($LASTEXITCODE -ne 0) { throw 'Windows tests did not compile' }
 & $checks
 if ($LASTEXITCODE -ne 0) { throw 'Windows route tests failed' }
+New-Item -ItemType Directory -Force -Path (Join-Path $root 'dist') | Out-Null
 Compress-Archive -Path (Join-Path $target '*') -DestinationPath (Join-Path $root 'dist/QZy-Connect-windows-x64.zip') -Force
